@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Savannah Bites | Menu</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        body { background: #f9f6f0; }
+        .section-title { font-size:1.6rem; font-weight:800; border-left:5px solid #198754; padding-left:12px; margin-bottom:1.5rem; }
+        .menu-card { background:#fff; border-radius:14px; overflow:hidden; box-shadow:0 4px 18px rgba(0,0,0,.08); transition:transform .25s,box-shadow .25s; height:100%; display:flex; flex-direction:column; }
+        .menu-card:hover { transform:translateY(-5px); box-shadow:0 10px 30px rgba(0,0,0,.13); }
+        .menu-card-img { width:100%; height:200px; object-fit:cover; object-position:center; display:block; }
+        .menu-card-body { padding:1rem 1.1rem 1.2rem; display:flex; flex-direction:column; flex:1; }
+        .menu-card-title { font-size:1rem; font-weight:700; margin-bottom:4px; }
+        .menu-card-desc { font-size:.82rem; color:#666; line-height:1.5; flex:1; }
+        .menu-card-footer { display:flex; justify-content:space-between; align-items:center; margin-top:.9rem; }
+        .menu-price { font-size:1.05rem; font-weight:800; color:#198754; }
+        .btn-order { background:#198754; color:#fff; border:none; border-radius:50px; padding:6px 18px; font-size:.82rem; font-weight:600; cursor:pointer; transition:background .2s; }
+        .btn-order:hover { background:#146c43; }
+        .modal-header { background:#198754; }
+        .modal-title { color:#fff; font-weight:700; }
+        .modal-header .btn-close { filter:invert(1); }
+        .modal-item-img { width:100%; height:210px; object-fit:cover; object-position:center; border-radius:10px; margin-bottom:1rem; }
+        .modal-price-tag { font-size:1.3rem; font-weight:800; color:#198754; }
+        .qty-control { display:flex; align-items:center; gap:10px; }
+        .qty-control button { width:34px; height:34px; border-radius:50%; border:2px solid #198754; background:#fff; color:#198754; font-size:1.2rem; font-weight:700; cursor:pointer; line-height:1; }
+        .qty-control button:hover { background:#198754; color:#fff; }
+        #qtyValue { font-weight:700; font-size:1.1rem; min-width:24px; text-align:center; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-success sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="Home.html">🌿 Savannah Bites</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="Home.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link active" href="menu.html">Menu</a></li>
+        <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact &amp; Reservations</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="bg-success bg-opacity-10 py-4 border-bottom border-success border-opacity-25">
+  <div class="container text-center">
+    <h1 class="display-5 fw-bold mb-1">Our Menu</h1>
+    <p class="text-muted mb-0">Fresh ingredients, bold African flavours — click <strong>Order</strong> on any item to place your order.</p>
+  </div>
+</div>
+
+<section class="py-5">
+  <div class="container">
+
+    <!-- STARTERS -->
+    <h2 class="section-title">🌟 Starters</h2>
+    <div class="row g-4 mb-5">
+
+      <div class="col-sm-6 col-lg-4">
+        <div class="menu-card">
+          <img src="images/samosa.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&q=80'" alt="Samosa Trio" class="menu-card-img"/>
+          <div class="menu-card-body">
+            <div class="menu-card-title">Samosa Trio <span class="badge bg-success ms-1" style="font-size:.65rem;">Popular</span></div>
+            <p class="menu-card-desc">Crispy pastries filled with spiced beef, chicken &amp; vegetables.</p>
+            <div class="menu-card-footer">
+              <span class="menu-price">UGX 15,000</span>
+              <button class="btn-order" data-name="Samosa Trio" data-price="15000" data-img="images/samosa.jpg" data-fallback="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&q=80" data-desc="Crispy pastries filled with spiced beef, chicken &amp; vegetables." data-bs-toggle="modal" data-bs-target="#orderModal">🛒 Order</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-4">
+        <div class="menu-card">
+          <img src="images/gallery-food1.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1547592180-85f173990554?w=600&q=80'" alt="Groundnut Soup" class="menu-card-img"/>
+          <div class="menu-card-body">
+            <div class="menu-card-title">Groundnut Soup</div>
+            <p class="menu-card-desc">Rich Ugandan peanut soup with slow-cooked chicken, fresh herbs &amp; traditional spices.</p>
+            <div class="menu-card-footer">
+              <span class="menu-price">UGX 12,000</span>
+              <button class="btn-order" data-name="Groundnut Soup" data-price="12000" data-img="images/gallery-food1.jpg" data-fallback="https://images.unsplash.com/photo-1547592180-85f173990554?w=600&q=80" data-desc="Rich Ugandan peanut soup with slow-cooked chicken, fresh herbs &amp; traditional spices." data-bs-toggle="modal" data-bs-target="#orderModal">🛒 Order</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-4">
+        <div class="menu-card">
+          <img src="images/kachumbari.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=80'" alt="Kachumbari Salad" class="menu-card-img"/>
+          <div class="menu-card-body">
+            <div class="menu-card-title">Kachumbari Salad</div>
+            <p class="menu-card-desc">Fresh tomatoes, onions &amp; avocado with a zesty lemon dressing.</p>
+            <div class="menu-card-footer">
+              <span class="menu-price">UGX 10,000</span>
+              <button class="btn-order" data-name="Kachumbari Salad" data-price="10000" data-img="images/kachumbari.jpg" data-fallback="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=80" data-desc="Fresh tomatoes, onions &amp; avocado with a zesty lemon dressing." data-bs-toggle="modal" data-bs-target="#orderModal">🛒 Order</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- MAIN DISHES -->
+    <h2 class="section-title">🍽️ Main Dishes</h2>
+    <div class="row g-4 mb-5">
+
+      <div class="col-sm-6 col-lg-3">
+        <div class="menu-card">
+          <img src="images/matooke-stew.jpg"alt="Matooke Stew" class="menu-card-img"/>
+          <div class="menu-card-body">
+            <div class="menu-card-title">Matooke Stew <span class="badge bg-warning text-dark ms-1" style="font-size:.65rem;">Signature</span></div>
+            <p class="menu-card-desc">Steamed plantains in a rich groundnut sauce.</p>
+            <div class="menu-card-footer">
+              <span class="menu-price">UGX 25,000</span>
+              <button class="btn-order" data-name="Matooke Stew" data-price="25000" data-img="images/matooke.jpg" data-fallback="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600&q=80" data-desc="Steamed plantains in a rich groundnut sauce." data-bs-toggle="modal" data-bs-target="#orderModal">🛒 Order</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-3">
+        <div class="menu-card">
+          <img src="images/grilled-tilapia.jpg"alt="Grilled Tilapia" class="menu-card-img"/>
+          <div class="menu-card-body">
+            <div class="menu-card-title">Grilled Tilapia</div>
+            <p class="menu-card-desc">Fresh Lake Victoria tilapia with Ugandan spices, steamed rice &amp; kachumbari.</p>
+            <div class="menu-card-footer">
+              <span class="menu-price">UGX 35,000</span>
+              <button class="btn-order" data-name="Grilled Tilapia" data-price="35000" data-img="images/grilled-tilapia.jpg" data-fallback="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=600&q=80" data-desc="Fresh Lake Victoria tilapia with Ugandan spices, steamed rice &amp; kachumbari." data-bs-toggle="modal" data-bs-target="#orderModal">🛒 Order</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-3">
+        <div class="menu-card">
+          <img src="images/nyama-choma.jpg" alt="Nyama Choma" class="menu-card-img"/>
+          <div class="menu-card-body">
+            <div class="menu-card-title">Nyama Choma</div>
+            <p class="menu-card-desc">Tender grilled beef served with chilli sauce, roasted corn &amp; kachumbari.</p>
+            <div class="menu-card-footer">
+              <span class="menu-price">UGX 30,000</span>
+              <button class="btn-order" data-name="Nyama Choma" data-price="30000" data-img="images/nyama-choma.jpg" data-fallback="https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=80" data-desc="Tender grilled beef served with chilli sauce, roasted corn &amp; kachumbari." data-bs-toggle="modal" data-bs-target="#orderModal">🛒 Order</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-3">
+        <div class="menu-card">
+          <img src="images/pasta-primavera.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?w=600&q=80'" alt="Pasta Primavera" class="menu-card-img"/>
+          <div class="menu-card-body">
+            <div class="menu-card-title">Pasta Primavera</div>
+            <p class="menu-card-desc">Tossed pasta with cherry tomatoes, asparagus, basil &amp; shaved parmesan.</p>
+            <div class="menu-card-footer">
+              <span class="menu-price">UGX 28,000</span>
+              <button class="btn-order" data-name="Pasta Primavera" data-price="28000" data-img="images/pasta-primavera.jpg" data-fallback="https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?w=600&q=80" data-desc="Tossed pasta with cherry tomatoes, asparagus, basil &amp; shaved parmesan." data-bs-toggle="modal" data-bs-target="#orderModal">🛒 Order</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- DRINKS -->
+    <h2 class="section-title">🥤 Drinks</h2>
+    <div class="row g-4 mb-2">
+
+      <div class="col-sm-6 col-lg-4">
+        <div class="menu-card">
+          <img src="images/fresh passion juice.jpg"alt="Fresh Passion Juice" class="menu-card-img"/>
+          <div class="menu-card-body">
+            <div class="menu-card-title">Fresh Passion Juice</div>
+            <p class="menu-card-desc">Freshly squeezed Ugandan passion fruit over ice — sweet, tangy &amp; refreshing.</p>
+            <div class="menu-card-footer">
+              <span class="menu-price">UGX 8,000</span>
+              <button class="btn-order" data-name="Fresh Passion Juice" data-price="8000" data-img="images/fresh_passion_juice.jpg" data-fallback="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600&q=80" data-desc="Freshly squeezed Ugandan passion fruit over ice — sweet, tangy &amp; refreshing." data-bs-toggle="modal" data-bs-target="#orderModal">🛒 Order</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-4">
+        <div class="menu-card">
+          <img src="images/chai.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1541167760496-1628856ab772?w=600&q=80'" alt="Ugandan Coffee" class="menu-card-img"/>
+          <div class="menu-card-body">
+            <div class="menu-card-title">Ugandan Coffee</div>
+            <p class="menu-card-desc">Rich aromatic Arabica from Mt. Elgon — served as a layered latte or black.</p>
+            <div class="menu-card-footer">
+              <span class="menu-price">UGX 7,000</span>
+              <button class="btn-order" data-name="Ugandan Coffee" data-price="7000" data-img="images/chai.jpg" data-fallback="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=600&q=80" data-desc="Rich aromatic Arabica from Mt. Elgon — served as a layered latte or black." data-bs-toggle="modal" data-bs-target="#orderModal">🛒 Order</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-4">
+        <div class="menu-card">
+          <img src="images/milk_shake.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80'" alt="Chai Tea Latte" class="menu-card-img"/>
+          <div class="menu-card-body">
+            <div class="menu-card-title">Chai Tea Latte</div>
+            <p class="menu-card-desc">Creamy spiced shake blended with cinnamon, ginger &amp; cardamom — chilled &amp; frothy.</p>
+            <div class="menu-card-footer">
+              <span class="menu-price">UGX 6,000</span>
+              <button class="btn-order" data-name="Chai Tea Latte" data-price="6000" data-img="images/milk_shake.jpg" data-fallback="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" data-desc="Creamy spiced shake blended with cinnamon, ginger &amp; cardamom — chilled &amp; frothy." data-bs-toggle="modal" data-bs-target="#orderModal">🛒 Order</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ORDER MODAL -->
+<div class="modal fade" id="orderModal" tabindex="-1" aria-labelledby="orderModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-4 overflow-hidden">
+      <div class="modal-header">
+        <h5 class="modal-title" id="orderModalLabel">Place Your Order</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body px-4 py-3">
+        <img id="modalItemImg" src="" alt="" class="modal-item-img"/>
+        <h5 id="modalItemName" class="fw-bold mb-1"></h5>
+        <p id="modalItemDesc" class="text-muted small mb-3"></p>
+        <div class="d-flex align-items-center justify-content-between mb-3">
+          <span class="modal-price-tag" id="modalUnitPrice"></span>
+          <div class="qty-control">
+            <button type="button" id="qtyMinus">−</button>
+            <span id="qtyValue">1</span>
+            <button type="button" id="qtyPlus">+</button>
+          </div>
+        </div>
+        <div class="mb-3"><span id="orderTotal" class="text-success fw-semibold"></span></div>
+        <div class="mb-3">
+          <label for="specialNote" class="form-label fw-semibold" style="font-size:.9rem;">Special Instructions <span class="text-muted fw-normal">(optional)</span></label>
+          <textarea id="specialNote" class="form-control form-control-sm" rows="2" placeholder="e.g. No onions, extra spicy…"></textarea>
+        </div>
+        <div class="mb-2">
+          <label for="orderName" class="form-label fw-semibold" style="font-size:.9rem;">Your Name *</label>
+          <input type="text" id="orderName" class="form-control form-control-sm" placeholder="Full name"/>
+        </div>
+        <div id="orderError" class="alert alert-danger py-2 small mt-2" style="display:none;"></div>
+        <div id="orderSuccess" class="alert alert-success py-2 small mt-2" style="display:none;">
+          ✅ Order placed! We'll have <strong id="successItem"></strong> ready for you shortly. Thank you, <strong id="successName"></strong>!
+        </div>
+      </div>
+      <div class="modal-footer border-0 px-4 pb-4 pt-0">
+        <button type="button" class="btn btn-success w-100 py-2 fw-bold rounded-pill" id="confirmOrderBtn">✅ Confirm Order</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="bg-dark text-white py-5">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4"><h5>🌿 Savannah Bites</h5><p>Kampala, Uganda<br>Welcome To The Heart of Ugandan Flavour</p></div>
+      <div class="col-md-4"><h5>Quick Links</h5><ul class="list-unstyled"><li><a href="Home.html" class="text-white text-decoration-none">Home</a></li><li><a href="about.html" class="text-white text-decoration-none">About Us</a></li><li><a href="menu.html" class="text-white text-decoration-none">Menu</a></li><li><a href="gallery.html" class="text-white text-decoration-none">Gallery</a></li></ul></div>
+      <div class="col-md-4"><h5>Contact</h5><p>📍 Plot 123, Kampala Road, Uganda<br>📞 +256 700 123 456<br>✉️ info@savannahbites.ug</p></div>
+    </div>
+    <hr><p class="text-center mb-0">&copy; 2026 Savannah Bites Restaurant. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/script.js"></script>
+<script>
+let unitPrice = 0, qty = 1;
+const fmt = n => 'UGX ' + n.toLocaleString();
+const updateTotal = () => { document.getElementById('orderTotal').textContent = 'Total: ' + fmt(unitPrice * qty); };
+
+document.querySelectorAll('.btn-order').forEach(btn => {
+  btn.addEventListener('click', function() {
+    qty = 1;
+    document.getElementById('qtyValue').textContent = qty;
+    document.getElementById('orderName').value = '';
+    document.getElementById('specialNote').value = '';
+    document.getElementById('orderError').style.display = 'none';
+    document.getElementById('orderSuccess').style.display = 'none';
+    document.getElementById('confirmOrderBtn').disabled = false;
+
+    unitPrice = parseInt(this.dataset.price, 10);
+    document.getElementById('orderModalLabel').textContent = this.dataset.name;
+    document.getElementById('modalItemName').textContent   = this.dataset.name;
+    document.getElementById('modalItemDesc').textContent   = this.dataset.desc;
+    document.getElementById('modalUnitPrice').textContent  = fmt(unitPrice) + ' each';
+
+    const img = document.getElementById('modalItemImg');
+    img.onerror = function() { this.onerror=null; this.src=btn.dataset.fallback; };
+    img.src = this.dataset.img;
+    updateTotal();
+  });
+});
+
+document.getElementById('qtyMinus').addEventListener('click', () => { if(qty>1){qty--;document.getElementById('qtyValue').textContent=qty;updateTotal();} });
+document.getElementById('qtyPlus').addEventListener('click',  () => { qty++;document.getElementById('qtyValue').textContent=qty;updateTotal(); });
+
+document.getElementById('confirmOrderBtn').addEventListener('click', () => {
+  const name = document.getElementById('orderName').value.trim();
+  const err  = document.getElementById('orderError');
+  if(!name){ err.textContent='⚠ Please enter your name to place the order.'; err.style.display='block'; return; }
+  err.style.display = 'none';
+  document.getElementById('successItem').textContent = qty+' × '+document.getElementById('modalItemName').textContent;
+  document.getElementById('successName').textContent = name;
+  document.getElementById('orderSuccess').style.display = 'block';
+  document.getElementById('confirmOrderBtn').disabled = true;
+});
+</script>
+</body>
+</html>

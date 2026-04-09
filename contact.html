@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Savannah Bites | Contact & Reservations</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Jost:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        :root {
+            --green:       #198754;
+            --green-dark:  #146c43;
+            --green-light: #d1e7dd;
+            --cream:       #fdf8f2;
+            --warm:        #fff9f0;
+            --gold:        #e8a020;
+            --dark:        #1a1a1a;
+            --muted:       #6c7a6e;
+            --border:      #e0ddd7;
+            --radius:      14px;
+            --shadow:      0 6px 28px rgba(0,0,0,0.09);
+        }
+
+        body {
+            background: var(--cream);
+            font-family: 'Jost', sans-serif;
+            color: var(--dark);
+        }
+
+        /* ── Page hero banner ── */
+        .page-hero {
+            background: linear-gradient(135deg, #0f4d2e 0%, #198754 60%, #2ecc8a 100%);
+            padding: 5rem 0 3.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .page-hero::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&q=50') center/cover;
+            opacity: 0.08;
+        }
+        .page-hero-content { position: relative; z-index: 1; }
+        .page-hero h1 { font-family: 'Playfair Display', serif; color: #fff; font-size: clamp(2rem,5vw,3rem); }
+        .page-hero p  { color: rgba(255,255,255,0.75); font-size: 1rem; }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: #fff;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 4px 14px;
+            border-radius: 50px;
+            margin-bottom: 0.8rem;
+        }
+
+        /* ── Info cards strip ── */
+        .info-strip {
+            background: var(--green);
+            padding: 2rem 0;
+        }
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            color: #fff;
+        }
+        .info-icon {
+            width: 46px; height: 46px;
+            background: rgba(255,255,255,0.18);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        .info-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1.5px; opacity: .7; }
+        .info-value { font-weight: 600; font-size: 0.92rem; margin-top: 1px; }
+
+        /* ── Main section layout ── */
+        .main-section { padding: 4rem 0; background: var(--cream); }
+
+        /* ── Left: contact details card ── */
+        .contact-card {
+            background: #fff;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            height: 100%;
+        }
+        .contact-card-header {
+            background: linear-gradient(135deg, #0f4d2e, #198754);
+            padding: 2rem;
+            color: #fff;
+        }
+        .contact-card-header h3 { font-family: 'Playfair Display', serif; margin: 0; }
+        .contact-card-body { padding: 2rem; }
+
+        .detail-row {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .detail-row:last-child { border-bottom: none; }
+        .detail-icon {
+            width: 40px; height: 40px;
+            background: var(--green-light);
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--green);
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+        .detail-title { font-weight: 700; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); }
+        .detail-val   { font-size: 0.95rem; margin-top: 2px; color: var(--dark); font-weight: 500; }
+
+        .hours-row { display: flex; justify-content: space-between; font-size: 0.88rem; padding: 4px 0; }
+        .hours-row .day   { color: var(--muted); }
+        .hours-row .time  { font-weight: 600; color: var(--dark); }
+        .open-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #d1fae5;
+            color: #065f46;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 50px;
+            margin-top: 4px;
+        }
+        .open-dot { width: 7px; height: 7px; background: #10b981; border-radius: 50%; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+        /* ── Right: reservation form ── */
+        .form-card {
+            background: #fff;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            height: 100%;
+        }
+        .form-card-header {
+            background: linear-gradient(135deg, var(--gold), #f4a81d);
+            padding: 1.8rem 2rem;
+        }
+        .form-card-header h3 { font-family: 'Playfair Display', serif; color: #fff; margin: 0; }
+        .form-card-header p  { color: rgba(255,255,255,0.85); font-size: 0.85rem; margin: 4px 0 0; }
+        .form-card-body { padding: 2rem; }
+
+        .sb-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--muted);
+            margin-bottom: 5px;
+            display: block;
+        }
+        .sb-input {
+            width: 100%;
+            padding: 0.65rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: 9px;
+            font-size: 0.9rem;
+            font-family: 'Jost', sans-serif;
+            background: var(--warm);
+            color: var(--dark);
+            transition: border-color .2s, box-shadow .2s;
+            outline: none;
+        }
+        .sb-input:focus {
+            border-color: var(--green);
+            box-shadow: 0 0 0 3px rgba(25,135,84,0.12);
+            background: #fff;
+        }
+        .btn-submit {
+            background: linear-gradient(135deg, var(--green), var(--green-dark));
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            padding: 0.85rem 2rem;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            transition: transform .2s, box-shadow .2s;
+            font-family: 'Jost', sans-serif;
+            letter-spacing: 0.3px;
+        }
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(25,135,84,0.35);
+        }
+
+        /* Reservation log table */
+        .res-table-wrap {
+            background: var(--warm);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 1.5rem;
+        }
+        .res-table-header {
+            background: var(--green-light);
+            padding: 0.7rem 1rem;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--green-dark);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        #reservationTable {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.82rem;
+        }
+        #reservationTable th {
+            background: #f0f9f4;
+            padding: 0.55rem 0.8rem;
+            text-align: left;
+            color: var(--muted);
+            font-weight: 700;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid var(--border);
+        }
+        #reservationTable td {
+            padding: 0.6rem 0.8rem;
+            border-bottom: 1px solid var(--border);
+            color: var(--dark);
+        }
+        #reservationTable tr:last-child td { border-bottom: none; }
+        #reservationTable tr:hover td { background: rgba(25,135,84,0.04); }
+        .status-badge {
+            display: inline-block;
+            background: #d1fae5;
+            color: #065f46;
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 50px;
+        }
+        .no-reservations {
+            text-align: center;
+            padding: 1.5rem;
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+
+        /* ── Map section ── */
+        .map-section {
+            background: var(--warm);
+            border-top: 1px solid var(--border);
+            padding: 4rem 0;
+        }
+        .map-section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
+        }
+        .map-tab-btn {
+            background: #fff;
+            border: 2px solid var(--border);
+            border-radius: 50px;
+            padding: 0.45rem 1.2rem;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--muted);
+            cursor: pointer;
+            transition: all .2s;
+            font-family: 'Jost', sans-serif;
+        }
+        .map-tab-btn:hover  { border-color: var(--green); color: var(--green); }
+        .map-tab-btn.active { background: var(--green); border-color: var(--green); color: #fff; }
+
+        .map-wrap {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+        .map-footer {
+            background: #fff;
+            padding: 1rem 1.5rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .map-footer-title { font-weight: 700; font-size: 0.9rem; color: var(--dark); }
+        .map-footer-sub   { font-size: 0.78rem; color: var(--muted); margin-top: 1px; }
+        .btn-directions {
+            background: var(--green);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            padding: 0.45rem 1.2rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: background .2s;
+        }
+        .btn-directions:hover { background: var(--green-dark); color: #fff; }
+
+        /* Alert */
+        .alert-success-sb {
+            background: #d1fae5;
+            border: 1px solid #6ee7b7;
+            color: #065f46;
+            border-radius: 10px;
+            padding: 0.9rem 1.2rem;
+            font-size: 0.88rem;
+        }
+        .alert-danger-sb {
+            background: #fee2e2;
+            border: 1px solid #fca5a5;
+            color: #991b1b;
+            border-radius: 10px;
+            padding: 0.9rem 1.2rem;
+            font-size: 0.88rem;
+        }
+
+        /* Footer */
+        footer { background: #111; }
+        footer a:hover { color: var(--gold) !important; }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-success sticky-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="Home.html">🌿 Savannah Bites</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="Home.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
+                <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+                <li class="nav-item"><a class="nav-link active" href="contact.html">Contact &amp; Reservations</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+    <div class="page-hero-content">
+        <div class="hero-badge">Contact &amp; Reservations</div>
+        <h1>Visit Us in Kampala</h1>
+        <p>Book your table online or drop in anytime — we're always ready to welcome you.</p>
+    </div>
+</div>
+
+<!-- INFO STRIP -->
+<div class="info-strip">
+    <div class="container">
+        <div class="row g-3 justify-content-center text-center text-md-start">
+            <div class="col-6 col-md-3">
+                <div class="info-item justify-content-center justify-content-md-start">
+                    <div class="info-icon"><i class="bi bi-geo-alt-fill"></i></div>
+                    <div>
+                        <div class="info-label">Address</div>
+                        <div class="info-value">Plot 123, Kampala Road</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="info-item justify-content-center justify-content-md-start">
+                    <div class="info-icon"><i class="bi bi-telephone-fill"></i></div>
+                    <div>
+                        <div class="info-label">Phone</div>
+                        <div class="info-value">+256 700 123 456</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="info-item justify-content-center justify-content-md-start">
+                    <div class="info-icon"><i class="bi bi-envelope-fill"></i></div>
+                    <div>
+                        <div class="info-label">Email</div>
+                        <div class="info-value">info@savannahbites.ug</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="info-item justify-content-center justify-content-md-start">
+                    <div class="info-icon"><i class="bi bi-clock-fill"></i></div>
+                    <div>
+                        <div class="info-label">Hours</div>
+                        <div class="info-value">11:00 AM – 10:00 PM</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN: CONTACT LEFT + FORM RIGHT -->
+<section class="main-section">
+    <div class="container">
+        <div class="row g-4 align-items-stretch">
+
+            <!-- LEFT: Contact Details -->
+            <div class="col-lg-5">
+                <div class="contact-card">
+                    <div class="contact-card-header">
+                        <div style="font-size:.72rem;letter-spacing:2px;text-transform:uppercase;opacity:.7;margin-bottom:.4rem;">Get In Touch</div>
+                        <h3>Contact Information</h3>
+                        <p style="color:rgba(255,255,255,.75);margin:4px 0 0;font-size:.85rem;">We'd love to hear from you — visit us or reach out below.</p>
+                    </div>
+                    <div class="contact-card-body">
+
+                        <div class="detail-row">
+                            <div class="detail-icon"><i class="bi bi-geo-alt-fill"></i></div>
+                            <div>
+                                <div class="detail-title">Location</div>
+                                <div class="detail-val">Plot 123, Kampala Road</div>
+                                <div style="font-size:.82rem;color:var(--muted);">Kampala, Uganda · Opposite the Post Office</div>
+                            </div>
+                        </div>
+
+                        <div class="detail-row">
+                            <div class="detail-icon"><i class="bi bi-telephone-fill"></i></div>
+                            <div>
+                                <div class="detail-title">Phone</div>
+                                <div class="detail-val">+256 700 123 456</div>
+                                <div style="font-size:.82rem;color:var(--muted);">+256 414 123 789 (WhatsApp)</div>
+                            </div>
+                        </div>
+
+                        <div class="detail-row">
+                            <div class="detail-icon"><i class="bi bi-envelope-fill"></i></div>
+                            <div>
+                                <div class="detail-title">Email</div>
+                                <div class="detail-val">info@savannahbites.ug</div>
+                                <div style="font-size:.82rem;color:var(--muted);">We reply within 30 minutes</div>
+                            </div>
+                        </div>
+
+                        <div class="detail-row">
+                            <div class="detail-icon"><i class="bi bi-clock-fill"></i></div>
+                            <div style="width:100%;">
+                                <div class="detail-title">Opening Hours</div>
+                                <div class="open-badge mt-1 mb-2"><span class="open-dot"></span> Open Now</div>
+                                <div class="hours-row"><span class="day">Monday – Friday</span><span class="time">11:00 AM – 10:00 PM</span></div>
+                                <div class="hours-row"><span class="day">Saturday</span><span class="time">10:00 AM – 11:00 PM</span></div>
+                                <div class="hours-row"><span class="day">Sunday</span><span class="time">12:00 PM – 9:00 PM</span></div>
+                            </div>
+                        </div>
+
+                        <div class="detail-row" style="border:none;padding-top:.6rem;">
+                            <div class="detail-icon"><i class="bi bi-share-fill"></i></div>
+                            <div>
+                                <div class="detail-title">Follow Us</div>
+                                <div class="d-flex gap-2 mt-2">
+                                    <a href="#" style="width:34px;height:34px;background:var(--green-light);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--green);text-decoration:none;font-size:.95rem;"><i class="bi bi-instagram"></i></a>
+                                    <a href="#" style="width:34px;height:34px;background:var(--green-light);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--green);text-decoration:none;font-size:.95rem;"><i class="bi bi-facebook"></i></a>
+                                    <a href="#" style="width:34px;height:34px;background:var(--green-light);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--green);text-decoration:none;font-size:.95rem;"><i class="bi bi-tiktok"></i></a>
+                                    <a href="#" style="width:34px;height:34px;background:var(--green-light);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--green);text-decoration:none;font-size:.95rem;"><i class="bi bi-twitter-x"></i></a>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT: Reservation Form + Table -->
+            <div class="col-lg-7">
+                <div class="form-card">
+                    <div class="form-card-header">
+                        <div style="font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.75);margin-bottom:.3rem;">Online Booking</div>
+                        <h3>Reserve a Table</h3>
+                        <p>Fill in the form — we confirm within 30 minutes. Walk-ins always welcome!</p>
+                    </div>
+                    <div class="form-card-body">
+
+                        <div id="formSuccess" class="alert-success-sb mb-3" style="display:none;">
+                            <i class="bi bi-check-circle-fill me-2"></i>
+                            <strong>Reservation confirmed!</strong> We'll contact you shortly. See you soon! 🍽️
+                        </div>
+                        <div id="formError" class="alert-danger-sb mb-3" style="display:none;"></div>
+
+                        <form id="reservationForm" novalidate>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="sb-label">Full Name *</label>
+                                    <input type="text" id="resName" class="sb-input" placeholder="e.g. Aisha Nakato"/>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="sb-label">Email Address *</label>
+                                    <input type="email" id="resEmail" class="sb-input" placeholder="your@email.com"/>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="sb-label">Date *</label>
+                                    <input type="date" id="resDate" class="sb-input"/>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="sb-label">Number of Guests *</label>
+                                    <select id="resPeople" class="sb-input">
+                                        <option value="">Choose...</option>
+                                        <option value="1">1 person</option>
+                                        <option value="2">2 people</option>
+                                        <option value="3">3 people</option>
+                                        <option value="4">4 people</option>
+                                        <option value="5+">5 or more</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label class="sb-label">Special Requests <span style="font-weight:400;text-transform:none;letter-spacing:0;">(optional)</span></label>
+                                    <textarea id="resNote" class="sb-input" rows="2" placeholder="Allergies, birthday celebration, seating preference..."></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn-submit">
+                                        <i class="bi bi-calendar2-check me-2"></i>Submit Reservation
+                                    </button>
+                                    <p style="font-size:.72rem;color:var(--muted);text-align:center;margin-top:.6rem;">
+                                        Walk-ins welcome · Confirmation sent via phone or email
+                                    </p>
+                                </div>
+                            </div>
+                        </form>
+
+                        <!-- Reservation Log Table -->
+                        <div class="res-table-wrap">
+                            <div class="res-table-header">
+                                <i class="bi bi-table"></i> Your Reservations
+                                <span id="resBadge" style="background:var(--green);color:#fff;border-radius:50px;padding:1px 8px;font-size:.7rem;margin-left:4px;">0</span>
+                            </div>
+                            <div id="tableBody">
+                                <div class="no-reservations" id="noResMsg">
+                                    <i class="bi bi-calendar-x" style="font-size:1.5rem;color:var(--border);display:block;margin-bottom:.4rem;"></i>
+                                    No reservations yet. Fill the form above to book your table!
+                                </div>
+                                <table id="reservationTable" style="display:none;">
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Name</th>
+                                            <th>Date</th>
+                                            <th>Guests</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="resTableBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- MAP SECTION -->
+<section class="map-section">
+    <div class="container">
+        <div class="text-center mb-4">
+            <div style="font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--green);font-weight:700;margin-bottom:.4rem;">Find Us</div>
+            <h2 class="map-section-title">We're Located in Kampala</h2>
+            <p style="color:var(--muted);font-size:.88rem;max-width:440px;margin:.5rem auto 0;">Plot 123, Kampala Road, opposite the post office — right in the heart of the city.</p>
+        </div>
+
+        <!-- Map Tabs -->
+        <div class="d-flex justify-content-center gap-2 flex-wrap mb-4">
+            <button class="map-tab-btn active" onclick="switchMap('main', this)">
+                <i class="bi bi-geo-alt me-1"></i>Kampala Road
+            </button>
+            <button class="map-tab-btn" onclick="switchMap('city', this)">
+                <i class="bi bi-geo-alt me-1"></i>City Centre
+            </button>
+            <button class="map-tab-btn" onclick="switchMap('oasis', this)">
+                <i class="bi bi-geo-alt me-1"></i>Oasis Mall
+            </button>
+        </div>
+
+        <!-- Map: Kampala Road -->
+        <div id="map-main" class="map-wrap">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.756504978085!2d32.57868307496584!3d0.31360699968476!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x177dbc0f74a7e6e1%3A0x3bcb8f8b47e72bcc!2sKampala%20Rd%2C%20Kampala%2C%20Uganda!5e0!3m2!1sen!2sug!4v1700000001000!5m2!1sen!2sug"
+                width="100%" height="400" style="border:0;display:block;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Savannah Bites – Kampala Road"></iframe>
+            <div class="map-footer">
+                <div><div class="map-footer-title">📍 Savannah Bites – Kampala Road</div><div class="map-footer-sub">Plot 123, Kampala Road, opposite Post Office · +256 700 123 456</div></div>
+                <a href="https://maps.google.com/?q=Kampala+Road,+Kampala,+Uganda" target="_blank" class="btn-directions"><i class="bi bi-compass me-1"></i>Get Directions</a>
+            </div>
+        </div>
+
+        <!-- Map: City Centre -->
+        <div id="map-city" class="map-wrap" style="display:none;">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.7329!2d32.5813!3d0.3156!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x177dbc0fcfcd67e3%3A0xca03a3e6bd8e4f82!2sKampala%20City%20Centre%2C%20Kampala%2C%20Uganda!5e0!3m2!1sen!2sug!4v1700000002000!5m2!1sen!2sug"
+                width="100%" height="400" style="border:0;display:block;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Kampala City Centre"></iframe>
+            <div class="map-footer">
+                <div><div class="map-footer-title">📍 Kampala City Centre</div><div class="map-footer-sub">Central Kampala, Uganda</div></div>
+                <a href="https://maps.google.com/?q=Kampala+City+Centre+Uganda" target="_blank" class="btn-directions"><i class="bi bi-compass me-1"></i>Get Directions</a>
+            </div>
+        </div>
+
+        <!-- Map: Oasis Mall -->
+        <div id="map-oasis" class="map-wrap" style="display:none;">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.751!2d32.5734!3d0.3106!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x177dbc411bba1d91%3A0x5b97e1ad9e32eb7f!2sOasis%20Mall%2C%20Kampala%2C%20Uganda!5e0!3m2!1sen!2sug!4v1700000003000!5m2!1sen!2sug"
+                width="100%" height="400" style="border:0;display:block;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Oasis Mall Kampala"></iframe>
+            <div class="map-footer">
+                <div><div class="map-footer-title">📍 Oasis Mall, Access Road</div><div class="map-footer-sub">Oasis Mall area, Kampala, Uganda</div></div>
+                <a href="https://maps.google.com/?q=Oasis+Mall+Kampala+Uganda" target="_blank" class="btn-directions"><i class="bi bi-compass me-1"></i>Get Directions</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="text-white py-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <h5 style="font-family:'Playfair Display',serif;color:#e8a020;">🌿 Savannah Bites</h5>
+                <p style="color:rgba(255,255,255,.6);font-size:.875rem;">Kampala, Uganda<br>Welcome to the Heart of Ugandan Flavour.</p>
+            </div>
+            <div class="col-md-4">
+                <h5 style="color:#e8a020;font-size:.8rem;letter-spacing:1.5px;text-transform:uppercase;">Quick Links</h5>
+                <ul class="list-unstyled">
+                    <li><a href="Home.html" class="text-white text-decoration-none" style="font-size:.875rem;">Home</a></li>
+                    <li><a href="about.html" class="text-white text-decoration-none" style="font-size:.875rem;">About Us</a></li>
+                    <li><a href="menu.html" class="text-white text-decoration-none" style="font-size:.875rem;">Menu</a></li>
+                    <li><a href="gallery.html" class="text-white text-decoration-none" style="font-size:.875rem;">Gallery</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4">
+                <h5 style="color:#e8a020;font-size:.8rem;letter-spacing:1.5px;text-transform:uppercase;">Contact</h5>
+                <p style="color:rgba(255,255,255,.6);font-size:.875rem;">📍 Plot 123, Kampala Road, Uganda<br>📞 +256 700 123 456<br>✉️ info@savannahbites.ug</p>
+            </div>
+        </div>
+        <hr style="border-color:rgba(255,255,255,.1);">
+        <p class="text-center mb-0" style="color:rgba(255,255,255,.4);font-size:.8rem;">&copy; 2026 Savannah Bites Restaurant. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/script.js"></script>
+<script>
+/* ── Map tab switcher ── */
+function switchMap(id, btn) {
+    ['main','city','oasis'].forEach(k => {
+        document.getElementById('map-' + k).style.display = k === id ? 'block' : 'none';
+    });
+    document.querySelectorAll('.map-tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+}
+
+/* ── Reservation form + live table ── */
+const reservations = [];
+
+document.getElementById('reservationForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const name   = document.getElementById('resName').value.trim();
+    const email  = document.getElementById('resEmail').value.trim();
+    const date   = document.getElementById('resDate').value;
+    const people = document.getElementById('resPeople').value;
+    const note   = document.getElementById('resNote').value.trim();
+    const errBox = document.getElementById('formError');
+    const sucBox = document.getElementById('formSuccess');
+    const errors = [];
+
+    errBox.style.display = 'none';
+    sucBox.style.display = 'none';
+
+    if (!name)   errors.push('Full name is required.');
+    if (!email)  errors.push('Email address is required.');
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.push('Please enter a valid email address.');
+    if (!date)   errors.push('Please select a date.');
+    if (!people) errors.push('Please choose the number of guests.');
+
+    if (errors.length) {
+        errBox.innerHTML = '<i class="bi bi-exclamation-triangle-fill me-2"></i>' + errors.join(' &nbsp;|&nbsp; ');
+        errBox.style.display = 'block';
+        return;
+    }
+
+    // Add to table
+    const formatted = new Date(date).toLocaleDateString('en-UG', {day:'numeric', month:'short', year:'numeric'});
+    reservations.push({ name, email, date: formatted, people, note });
+    renderTable();
+
+    sucBox.style.display = 'block';
+    this.reset();
+    setTimeout(() => { sucBox.style.display = 'none'; }, 5000);
+});
+
+function renderTable() {
+    const tbody  = document.getElementById('resTableBody');
+    const table  = document.getElementById('reservationTable');
+    const noMsg  = document.getElementById('noResMsg');
+    const badge  = document.getElementById('resBadge');
+
+    badge.textContent = reservations.length;
+
+    if (reservations.length === 0) {
+        table.style.display = 'none';
+        noMsg.style.display = 'block';
+        return;
+    }
+
+    noMsg.style.display = 'none';
+    table.style.display = 'table';
+    tbody.innerHTML = '';
+
+    reservations.forEach((r, i) => {
+        tbody.innerHTML += `
+          <tr>
+            <td style="color:var(--muted);">${i + 1}</td>
+            <td><strong>${r.name}</strong><br><span style="font-size:.75rem;color:var(--muted);">${r.email}</span></td>
+            <td>${r.date}</td>
+            <td>${r.people}</td>
+            <td><span class="status-badge">✓ Confirmed</span></td>
+          </tr>`;
+    });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Savannah Bites | Home</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="Home.html">🌿 Savannah Bites</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact &amp; Reservations</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+<section class="hero d-flex align-items-center text-white" style="background-image: url('images/hero-background.jpg'); height: 80vh;">
+  <div class="container hero-content">
+    <div class="row align-items-center">
+      <div class="col-lg-7">
+        <span class="hero-eyebrow">Est. 2018 · Kampala, Uganda</span>
+        <h1 class="hero-title">Delicious <em>African</em> &amp;<br>Continental Cuisine</h1>
+        <p class="hero-subtitle">Experience the rich flavours of East Africa blended with world-class continental cooking — all in the heart of Kampala.</p>
+        <div class="d-flex flex-wrap gap-5 mt-4">
+          <button class="btn-hero-primary" data-bs-toggle="modal" data-bs-target="#reserveModal">
+            <i class="bi bi-calendar2-check me-2"></i>Reserve a Table
+          </button>
+          <button class="btn-hero-primary" style="background:var(--gold);" data-bs-toggle="modal" data-bs-target="#orderModal">
+            <i class="bi bi-bag-fill me-2"></i>Order Now
+          </button>
+          <a href="menu.html" class="btn-hero-outline">
+            <i class="bi bi-journal-bookmark me-2"></i>View Menu
+          </a>
+        </div>
+        <div class="hero-info-bar">
+          <span class="hero-info-item"><i class="bi bi-geo-alt-fill"></i> Kampala Road, Uganda</span>
+          <span class="hero-info-item"><i class="bi bi-clock-fill"></i> 11am – 10pm Daily</span>
+          <span class="hero-info-item"><i class="bi bi-star-fill"></i> 4.8 ★ Rating</span>
+        </div>
+      </div>
+      <div class="col-lg-5 d-none d-lg-block">
+        <div style="position:relative;padding:1rem;">
+          <img src="images/african-dishes.jpg" style="width:100%;height:360px;object-fit:cover;border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,0.35);" alt="African Dishes"/>
+          <div style="position:absolute;bottom:0.5rem;left:0rem;background:rgba(18,77,42,0.92);border-radius:14px;padding:0.9rem 1.2rem;backdrop-filter:blur(8px);border:1px solid rgba(200,150,62,0.3);">
+            <div style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:#e8b96a;line-height:1;">4.8★</div>
+            <div style="font-size:0.68rem;color:rgba(255,255,255,0.6);letter-spacing:1px;text-transform:uppercase;">Guest Rating</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="container">
+    <div class="row g-0 text-center">
+      <div class="col-6 col-md-3"><div class="stat-box"><div class="stat-number">50+</div><div class="stat-label">Menu Items</div></div></div>
+      <div class="col-6 col-md-3"><div class="stat-box"><div class="stat-number">3000+</div><div class="stat-label">Happy Guests/Mo</div></div></div>
+      <div class="col-6 col-md-3"><div class="stat-box"><div class="stat-number">6</div><div class="stat-label">Years of Excellence</div></div></div>
+      <div class="col-6 col-md-3"><div class="stat-box" style="border-right:none;"><div class="stat-number">4.8★</div><div class="stat-label">Average Rating</div></div></div>
+    </div>
+  </div>
+</div>
+
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-4">Featured Dishes</h2>
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="card h-100 shadow-sm">
+                        <img src="images/matooke-stew.jpg" class="card-img-top" alt="Matooke Stew">
+                        <div class="card-body">
+                            <h5 class="card-title">Matooke Stew</h5>
+                            <p class="card-text">Steamed plantains in rich groundnut sauce – a Ugandan classic.</p>
+                            <span class="badge bg-success">UGX 25,000</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card h-100 shadow-sm">
+                        <img src="images/grilled-tilapia.jpg" class="card-img-top" alt="Grilled Tilapia">
+                        <div class="card-body">
+                            <h5 class="card-title">Grilled Tilapia</h5>
+                            <p class="card-text">Fresh Lake Victoria tilapia with Ugandan spices.</p>
+                            <span class="badge bg-success">UGX 35,000</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card h-100 shadow-sm">
+                        <img src="images/nyama-choma.jpg" class="card-img-top" alt="Nyama Choma">
+                        <div class="card-body">
+                            <h5 class="card-title">Nyama Choma</h5>
+                            <p class="card-text">Tender grilled beef with chilli &amp; kachumbari.</p>
+                            <span class="badge bg-success">UGX 30,000</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card h-100 shadow-sm">
+                        <img src="images/pasta-primavera.jpg" class="card-img-top" alt="Pasta Primavera">
+                        <div class="card-body">
+                            <h5 class="card-title">Pasta Primavera</h5>
+                            <p class="card-text">Continental creamy pasta with fresh vegetables.</p>
+                            <span class="badge bg-success">UGX 28,000</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CAROUSEL -->
+<section class="py-5" style="background:#fff;border-top:1px solid var(--border);">
+  <div class="container">
+    <div class="text-center mb-4">
+      <span class="section-eyebrow">Experience</span>
+      <h2 class="section-title">The Savannah Bites Atmosphere</h2>
+      <span class="section-rule mx-auto"></span>
+    </div>
+    <div id="carouselHome" class="carousel slide rounded-4 overflow-hidden shadow" data-bs-ride="carousel">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#carouselHome" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#carouselHome" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#carouselHome" data-bs-slide-to="2"></button>
+      </div>
+      <div class="carousel-inner" style="height:420px;">
+        <div class="carousel-item active" style="height:420px;">
+          <img src="images/restaurant-interior.jpg" class="d-block w-100 h-100" style="object-fit:cover;" alt="Interior"/>
+          <div class="carousel-caption" style="background:rgba(18,77,42,0.75);border-radius:12px;padding:1rem 1.5rem;bottom:1.5rem;">
+            <h5 style="font-family:'Playfair Display',serif;">Cozy Interior</h5>
+            <p style="font-size:0.82rem;margin:0;">Warm ambience with elegant décor</p>
+          </div>
+        </div>
+        <div class="carousel-item" style="height:420px;">
+          <img src="images/african-dishes.jpg" class="d-block w-100 h-100" style="object-fit:cover;" alt="Dishes"/>
+          <div class="carousel-caption" style="background:rgba(18,77,42,0.75);border-radius:12px;padding:1rem 1.5rem;bottom:1.5rem;">
+            <h5 style="font-family:'Playfair Display',serif;">African Delights</h5>
+            <p style="font-size:0.82rem;margin:0;">50+ dishes inspired by Ugandan tradition</p>
+          </div>
+        </div>
+        <div class="carousel-item" style="height:420px;">
+          <img src="images/happy-customers.jpg" class="d-block w-100 h-100" style="object-fit:cover;" alt="Customers"/>
+          <div class="carousel-caption" style="background:rgba(18,77,42,0.75);border-radius:12px;padding:1rem 1.5rem;bottom:1.5rem;">
+            <h5 style="font-family:'Playfair Display',serif;">Happy Guests</h5>
+            <p style="font-size:0.82rem;margin:0;">Thousands of smiles served every month</p>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#carouselHome" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+      <button class="carousel-control-next" type="button" data-bs-target="#carouselHome" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+    </div>
+  </div>
+</section>
+
+
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-4">What Our Guests Say</h2>
+            <div class="row g-4">
+                <div class="col-md-4"><div class="card h-100"><div class="card-body"><p>"Best matooke in Kampala!"</p><p class="fw-bold">- Sarah Nakato</p></div></div></div>
+                <div class="col-md-4"><div class="card h-100"><div class="card-body"><p>"Perfect blend of African and Continental dishes."</p><p class="fw-bold">- John Mukasa</p></div></div></div>
+                <div class="col-md-4"><div class="card h-100"><div class="card-body"><p>"Great place for family dinners."</p><p class="fw-bold">- Mary &amp; Peter Okello</p></div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4"><h5>Savannah Bites</h5><p>Kampala, Uganda<br>Welcome To The Heart of Ugandan Flavour</p></div>
+                <div class="col-md-4"><h5>Quick Links</h5><ul class="list-unstyled"><li><a href="index.html" class="text-white text-decoration-none">Home</a></li><li><a href="about.html" class="text-white text-decoration-none">About Us</a></li><li><a href="menu.html" class="text-white text-decoration-none">Menu</a></li><li><a href="gallery.html" class="text-white text-decoration-none">Gallery</a></li></ul></div>
+                <div class="col-md-4"><h5>Contact</h5><p>📍 Plot 123, Kampala Road, Uganda<br>📞 +256 700 123 456<br>✉️ info@savannahbites.ug</p></div>
+            </div>
+            <hr><p class="text-center mb-0">&copy; 2026 Savannah Bites Restaurant. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- RESERVATION MODAL -->
+<div class="modal fade" id="reserveModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header modal-header-dark">
+        <h5 class="modal-title">✦ Reserve a Table</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body modal-body-cream">
+        <div id="modalSuccess" class="alert alert-success-sb mb-3" style="display:none;">
+          <i class="bi bi-check-circle-fill me-2"></i><strong>Reservation received!</strong> We'll confirm shortly.
+        </div>
+        <form id="modalReservationForm" class="sb-form">
+          <div class="row g-3">
+            <div class="col-12"><label>Full Name</label><input type="text" name="res-name" class="form-control" placeholder="Your name"/></div>
+            <div class="col-12"><label>Email</label><input type="email" name="res-email" class="form-control" placeholder="your@email.com"/></div>
+            <div class="col-6"><label>Date</label><input type="date" name="res-date" class="form-control"/></div>
+            <div class="col-6"><label>Guests</label>
+              <select name="res-people" class="form-select">
+                <option value="">Select</option>
+                <option>1 Person</option><option>2 People</option>
+                <option>3–4 People</option><option>5–6 People</option><option>7+ People</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn-green w-100 mt-3 text-center d-block" style="border:none;cursor:pointer;padding:0.8rem;">
+            <i class="bi bi-calendar2-check me-2"></i>Confirm Reservation
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ORDER MODAL -->
+<div class="modal fade" id="orderModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header order-modal-header">
+        <h5 class="modal-title" style="font-family:'Playfair Display',serif;color:#fff;font-size:1.4rem;">
+          <i class="bi bi-bag-fill me-2" style="color:var(--gold-light);"></i>Order Your Meal
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" style="background:var(--cream);padding:1.6rem;">
+        <div id="orderSuccess" style="display:none;" class="alert alert-success-sb mb-3">
+          <i class="bi bi-check-circle-fill me-2"></i>
+          <strong>Order placed!</strong> Total: <span class="order-total-display"></span>. We'll contact you to confirm. Thank you! 🍽️
+        </div>
+        <p style="font-size:0.82rem;color:var(--muted);margin-bottom:1.2rem;">Select items and quantities, then submit your order.</p>
+        <form id="orderForm">
+          <div class="row g-2 mb-3">
+            <!-- Item 1 -->
+            <div class="col-12">
+              <div class="order-item-row order-item" data-price="25000">
+                <img src="images/matooke-stew.jpg" style="width:56px;height:56px;border-radius:8px;object-fit:cover;flex-shrink:0;" alt="Matooke"/>
+                <div style="flex:1;">
+                  <div class="order-item-name">Matooke Stew</div>
+                  <div class="order-item-price">UGX 25,000</div>
+                </div>
+                <div class="qty-control">
+                  <button type="button" class="qty-btn" data-dir="down">−</button>
+                  <span class="qty-display">0</span>
+                  <button type="button" class="qty-btn" data-dir="up">+</button>
+                </div>
+              </div>
+            </div>
+            <!-- Item 2 -->
+            <div class="col-12">
+              <div class="order-item-row order-item" data-price="35000">
+                <img src="images/grilled-tilapia.jpg" style="width:56px;height:56px;border-radius:8px;object-fit:cover;flex-shrink:0;" alt="Tilapia"/>
+                <div style="flex:1;">
+                  <div class="order-item-name">Grilled Tilapia</div>
+                  <div class="order-item-price">UGX 35,000</div>
+                </div>
+                <div class="qty-control">
+                  <button type="button" class="qty-btn" data-dir="down">−</button>
+                  <span class="qty-display">0</span>
+                  <button type="button" class="qty-btn" data-dir="up">+</button>
+                </div>
+              </div>
+            </div>
+            <!-- Item 3 -->
+            <div class="col-12">
+              <div class="order-item-row order-item" data-price="30000">
+                <img src="images/nyama-choma.jpg" style="width:56px;height:56px;border-radius:8px;object-fit:cover;flex-shrink:0;" alt="Nyama Choma"/>
+                <div style="flex:1;">
+                  <div class="order-item-name">Nyama Choma</div>
+                  <div class="order-item-price">UGX 30,000</div>
+                </div>
+                <div class="qty-control">
+                  <button type="button" class="qty-btn" data-dir="down">−</button>
+                  <span class="qty-display">0</span>
+                  <button type="button" class="qty-btn" data-dir="up">+</button>
+                </div>
+              </div>
+            </div>
+            <!-- Item 4 -->
+            <div class="col-12">
+              <div class="order-item-row order-item" data-price="28000">
+                <img src="images/pasta-primavera.jpg" style="width:56px;height:56px;border-radius:8px;object-fit:cover;flex-shrink:0;" alt="Pasta"/>
+                <div style="flex:1;">
+                  <div class="order-item-name">Pasta Primavera</div>
+                  <div class="order-item-price">UGX 28,000</div>
+                </div>
+                <div class="qty-control">
+                  <button type="button" class="qty-btn" data-dir="down">−</button>
+                  <span class="qty-display">0</span>
+                  <button type="button" class="qty-btn" data-dir="up">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Delivery info -->
+          <div class="row g-2 mb-3">
+            <div class="col-md-6">
+              <label class="sb-form" style="font-size:0.77rem;letter-spacing:0.8px;text-transform:uppercase;font-weight:600;color:var(--muted);">Your Name</label>
+              <input type="text" class="form-control" placeholder="Full name" style="border:1px solid var(--border);border-radius:9px;padding:0.65rem 0.9rem;font-size:0.9rem;" required/>
+            </div>
+            <div class="col-md-6">
+              <label style="font-size:0.77rem;letter-spacing:0.8px;text-transform:uppercase;font-weight:600;color:var(--muted);">Phone</label>
+              <input type="tel" class="form-control" placeholder="+256 7XX XXX XXX" style="border:1px solid var(--border);border-radius:9px;padding:0.65rem 0.9rem;font-size:0.9rem;" required/>
+            </div>
+          </div>
+          <div class="order-total d-flex justify-content-between align-items-center mb-3">
+            <span style="font-weight:700;font-size:0.88rem;">Order Total:</span>
+            <span id="orderTotal" style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--green);">UGX 0</span>
+          </div>
+          <button type="submit" class="btn-order-lg w-100 text-center d-block" style="cursor:pointer;">
+            <i class="bi bi-bag-check me-2"></i>Place Order
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
